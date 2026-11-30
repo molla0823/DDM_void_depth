@@ -26,17 +26,26 @@ Leave one position out (50 voids, 6 healthy plates):
 
 Blind test (4 voids, 2 healthy plates), mean error over the four voids: PF-12 3.2 mm and 0.17 mm; POD 11.9 mm and 1.81 mm; CNN five parts 26.9 mm and 0.66 mm.
 
+## Data
+
+The simulation data is too large for the repository, so it is attached to the release: https://github.com/molla0823/DDM_void_depth/releases/tag/v1.0
+
+Download `data.zip` and unzip it next to the notebook, so the CSVs end up in:
+
+```
+data/Training_eta002/   56 COMSOL runs: D##_x<position>_d<depth>.csv (50 voids), H##_healthy.csv (6 healthy)
+data/hidden_test_2/     6 blind runs, hidden_test_01 ... 06
+```
+
+Each run is a COMSOL 6.3 export of the y-displacement (mm) at 171 points (x = 75–245 mm, 1 mm apart) just below the top face, at 801 times (0–400 µs). Plate: PLA, 200 mm long, 6 mm thick, 60 kHz five-cycle burst; void 15 mm long and 0.5 mm thick; E and ρ vary by ±3% in every run.
+
 ## Folder
 
 ```
 DDM_final_project.ipynb   the whole study, top to bottom
-data/Training_eta002/     56 COMSOL runs: D##_x<position>_d<depth>.csv (50 voids), H##_healthy.csv (6 healthy)
-data/hidden_test_2/       6 blind runs, hidden_test_01 ... 06
 figures/                  figures saved by the notebook
 results/                  cross-validation predictions of every model (CSV)
 ```
-
-Each run is a COMSOL 6.3 export of the y-displacement (mm) at 171 points (x = 75–245 mm, 1 mm apart) just below the top face, at 801 times (0–400 µs). Plate: PLA, 200 mm long, 6 mm thick, 60 kHz five-cycle burst; void 15 mm long and 0.5 mm thick; E and ρ vary by ±3% in every run.
 
 ## Run
 
